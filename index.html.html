@@ -1,0 +1,1009 @@
+<!doctype html>
+<html lang="fr" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ProdPulse · Studio d'Analyse Industrielle</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#060913;
+  --bg-mesh:
+    radial-gradient(ellipse 60% 45% at 15% 0%, rgba(99,102,241,.22), transparent 60%),
+    radial-gradient(ellipse 50% 40% at 90% 10%, rgba(14,165,233,.18), transparent 55%),
+    radial-gradient(ellipse 50% 45% at 60% 100%, rgba(16,185,129,.12), transparent 60%);
+  --sidebar:rgba(10,15,28,.86);
+  --panel:rgba(15,23,42,.68);
+  --panel-solid:#0F172A;
+  --panel-hover:rgba(30,41,59,.75);
+  --panel2:rgba(30,41,59,.42);
+  --ink:#F8FAFC;
+  --muted:#94A3B8;
+  --line:rgba(148,163,184,.14);
+  --line-strong:rgba(148,163,184,.24);
+  --grid:rgba(148,163,184,.10);
+  --shadow:0 12px 32px -12px rgba(0,0,0,.65);
+  --glow:0 0 0 1px rgba(99,102,241,.32), 0 16px 36px -10px rgba(99,102,241,.28);
+
+  --good-bg:rgba(16,185,129,.14); --good-ink:#34D399; --good-bd:rgba(16,185,129,.35);
+  --bad-bg:rgba(244,63,94,.14);   --bad-ink:#FB7185;  --bad-bd:rgba(244,63,94,.35);
+
+  --g-brand:linear-gradient(135deg,#6366F1 0%,#06B6D4 100%);
+  --g-trs:linear-gradient(135deg,#A855F7 0%,#EC4899 100%);
+  --g-perf:linear-gradient(135deg,#3B82F6 0%,#06B6D4 100%);
+  --g-cad:linear-gradient(135deg,#10B981 0%,#14B8A6 100%);
+  --g-lt:linear-gradient(135deg,#F59E0B 0%,#EF4444 100%);
+  --g-reb:linear-gradient(135deg,#F43F5E 0%,#E11D48 100%);
+  --g-rew:linear-gradient(135deg,#FB923C 0%,#F59E0B 100%);
+
+  --t1:#38BDF8; --t2:#FB923C; --t3:#34D399; --tall:#818CF8;
+  --side-w:248px;
+}
+[data-theme="light"]{
+  --bg:#F1F5F9;
+  --bg-mesh:
+    radial-gradient(ellipse 60% 45% at 15% 0%, rgba(99,102,241,.14), transparent 60%),
+    radial-gradient(ellipse 50% 40% at 90% 10%, rgba(14,165,233,.13), transparent 55%),
+    radial-gradient(ellipse 50% 45% at 60% 100%, rgba(16,185,129,.10), transparent 60%);
+  --sidebar:rgba(255,255,255,.92);
+  --panel:rgba(255,255,255,.88);
+  --panel-solid:#FFFFFF;
+  --panel-hover:#FFFFFF;
+  --panel2:#F8FAFC;
+  --ink:#0F172A;
+  --muted:#64748B;
+  --line:rgba(15,23,42,.09);
+  --line-strong:rgba(15,23,42,.18);
+  --grid:rgba(15,23,42,.07);
+  --shadow:0 10px 28px -12px rgba(15,23,42,.14);
+  --glow:0 0 0 1px rgba(99,102,241,.28), 0 16px 32px -12px rgba(99,102,241,.20);
+  --good-bg:rgba(16,185,129,.12); --good-ink:#059669; --good-bd:rgba(16,185,129,.32);
+  --bad-bg:rgba(244,63,94,.12);   --bad-ink:#E11D48;  --bad-bd:rgba(244,63,94,.32);
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background-color:var(--bg);
+  background-image:var(--bg-mesh);
+  background-attachment:fixed;
+  color:var(--ink);
+  font:14px/1.55 "Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  font-variant-numeric:tabular-nums;
+  -webkit-font-smoothing:antialiased;
+  transition:background-color .35s ease, color .35s ease;
+}
+
+/* ---------- App Shell ---------- */
+.app{display:flex;min-height:100vh}
+
+/* ---------- Sidebar ---------- */
+.sidebar{
+  position:fixed;inset:0 auto 0 0;width:var(--side-w);z-index:50;
+  background:var(--sidebar);
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  border-right:1px solid var(--line);
+  display:flex;flex-direction:column;padding:22px 16px 18px;
+  transition:transform .3s cubic-bezier(.22,1,.36,1);
+}
+.brand{display:flex;align-items:center;gap:12px;padding:0 6px 20px;border-bottom:1px solid var(--line)}
+.brand-orb{
+  width:38px;height:38px;border-radius:12px;background:var(--g-brand);
+  display:grid;place-items:center;color:#fff;flex-shrink:0;
+  box-shadow:0 8px 22px -4px rgba(99,102,241,.55);
+}
+.brand-orb svg{width:20px;height:20px}
+.brand h1{margin:0;font-size:16px;font-weight:800;letter-spacing:-.02em}
+.brand span{display:block;font-size:11px;color:var(--muted);font-weight:500}
+
+.nav-label{
+  font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--muted);padding:18px 10px 8px;
+}
+.side-nav{display:flex;flex-direction:column;gap:4px;flex:1}
+.side-nav a{
+  display:flex;align-items:center;gap:11px;padding:9px 12px;border-radius:11px;
+  text-decoration:none;color:var(--muted);font-size:13px;font-weight:600;
+  transition:all .2s ease;position:relative;
+}
+.side-nav a svg{width:16px;height:16px;opacity:.75;transition:opacity .2s}
+.side-nav a:hover{color:var(--ink);background:var(--panel2)}
+.side-nav a.active{
+  color:#fff;background:var(--g-brand);
+  box-shadow:0 6px 18px -6px rgba(99,102,241,.6);
+}
+.side-nav a.active svg{opacity:1}
+
+.side-foot{
+  margin-top:auto;padding:12px;border-radius:12px;
+  background:var(--panel2);border:1px solid var(--line);font-size:11.5px;color:var(--muted);
+}
+.live-dot{
+  display:inline-block;width:8px;height:8px;border-radius:50%;background:#10B981;
+  margin-right:7px;box-shadow:0 0 0 0 rgba(16,185,129,.7);
+  animation:pulse 2s infinite;
+}
+@keyframes pulse{
+  0%{box-shadow:0 0 0 0 rgba(16,185,129,.7)}
+  70%{box-shadow:0 0 0 8px rgba(16,185,129,0)}
+  100%{box-shadow:0 0 0 0 rgba(16,185,129,0)}
+}
+
+/* ---------- Workspace ---------- */
+.workspace{margin-left:var(--side-w);flex:1;min-width:0;display:flex;flex-direction:column}
+
+/* ---------- Top Command Bar ---------- */
+.topbar{
+  position:sticky;top:0;z-index:40;
+  padding:14px 28px;
+  background:rgba(6,9,19,.68);
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--line);
+  display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+}
+[data-theme="light"] .topbar{background:rgba(241,245,249,.78)}
+.top-left{display:flex;align-items:center;gap:12px}
+.menu-btn{display:none}
+.page-title{font-size:15px;font-weight:700;margin:0}
+.page-sub{font-size:12px;color:var(--muted);margin:0}
+
+.top-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+
+/* Segmented Team Control */
+.segmented{
+  display:inline-flex;background:var(--panel2);padding:4px;border-radius:12px;
+  border:1px solid var(--line);gap:3px;
+}
+.seg-btn{
+  border:0;background:transparent;color:var(--muted);
+  font:600 12.5px inherit;padding:6px 13px;border-radius:8px;cursor:pointer;
+  transition:all .25s cubic-bezier(.22,1,.36,1);
+}
+.seg-btn:hover{color:var(--ink)}
+.seg-btn.active{
+  background:var(--g-brand);color:#fff;
+  box-shadow:0 4px 14px -2px rgba(99,102,241,.55);
+}
+
+.btn{
+  border:1px solid var(--line);background:var(--panel);color:var(--ink);
+  font:600 12.5px inherit;padding:8px 13px;border-radius:10px;cursor:pointer;
+  display:inline-flex;align-items:center;gap:7px;transition:all .2s ease;
+}
+.btn svg{width:15px;height:15px}
+.btn:hover{border-color:rgba(99,102,241,.5);transform:translateY(-1px);box-shadow:var(--glow)}
+.btn-accent{background:var(--g-brand);border:0;color:#fff}
+.btn-accent:hover{filter:brightness(1.08)}
+
+/* ---------- Main Content ---------- */
+main{padding:24px 28px 60px;max-width:1360px;width:100%;margin:0 auto}
+.section{
+  margin-top:34px;scroll-margin-top:84px;
+  opacity:0;transform:translateY(16px);
+  transition:opacity .55s cubic-bezier(.22,1,.36,1), transform .55s cubic-bezier(.22,1,.36,1);
+}
+.section:first-child{margin-top:0}
+.section.visible{opacity:1;transform:translateY(0)}
+
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.sec-head h2{margin:0;font-size:18px;font-weight:800;letter-spacing:-.02em}
+.sec-head p{margin:0;font-size:12.5px;color:var(--muted)}
+
+.card{
+  background:var(--panel);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);
+  transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+
+/* ---------- Bento KPI Grid (6 KPIs) ---------- */
+.bento{
+  display:grid;
+  grid-template-columns:1.25fr 1fr 1fr;
+  grid-template-rows:auto auto;
+  gap:16px;
+}
+.kpi{
+  position:relative;overflow:hidden;padding:20px;
+  display:flex;flex-direction:column;justify-content:space-between;
+}
+.kpi::after{
+  content:"";position:absolute;top:-50px;right:-50px;width:140px;height:140px;
+  border-radius:50%;background:var(--accent-grad,var(--g-brand));
+  opacity:.13;filter:blur(30px);pointer-events:none;transition:all .35s ease;
+}
+.kpi:hover{transform:translateY(-4px);box-shadow:var(--glow);border-color:rgba(99,102,241,.38)}
+.kpi:hover::after{opacity:.25;transform:scale(1.15)}
+
+/* Hero TRS Card spanning 2 rows */
+.kpi-hero{
+  grid-row:span 2;
+  background:linear-gradient(160deg, rgba(168,85,247,.16) 0%, rgba(15,23,42,.75) 55%);
+  border-color:rgba(168,85,247,.28);
+  padding:24px;
+}
+[data-theme="light"] .kpi-hero{
+  background:linear-gradient(160deg, rgba(168,85,247,.10) 0%, rgba(255,255,255,.95) 60%);
+}
+.ring-wrap{
+  position:relative;width:168px;height:168px;margin:14px auto;
+  display:grid;place-items:center;
+}
+.ring-wrap svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring-bg{fill:none;stroke:var(--line-strong);stroke-width:11}
+.ring-fg{
+  fill:none;stroke:url(#trsGrad);stroke-width:11;stroke-linecap:round;
+  stroke-dasharray:440;stroke-dashoffset:440;
+  transition:stroke-dashoffset 1s cubic-bezier(.22,1,.36,1);
+}
+.ring-center{position:absolute;text-align:center}
+.ring-center .k-v{margin:0;font-size:34px;font-weight:800;letter-spacing:-.03em}
+.ring-center small{font-size:11px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.08em}
+
+.kpi-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.k-l{margin:0;font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.k-ico{
+  width:34px;height:34px;border-radius:10px;display:grid;place-items:center;
+  background:var(--accent-grad,var(--g-brand));color:#fff;
+  box-shadow:0 6px 16px -4px rgba(0,0,0,.35);
+}
+.k-ico svg{width:17px;height:17px}
+.k-v{margin:12px 0 4px;font-size:30px;font-weight:800;letter-spacing:-.03em;line-height:1.1}
+.k-sub{margin:0 0 12px;font-size:12px;color:var(--muted)}
+.k-bar{height:5px;border-radius:999px;background:var(--line);overflow:hidden;margin-bottom:12px}
+.k-bar > i{
+  display:block;height:100%;border-radius:999px;width:0;
+  background:var(--accent-grad,var(--g-brand));
+  transition:width .9s cubic-bezier(.22,1,.36,1);
+}
+.badge{
+  display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;
+  font-size:11.5px;font-weight:700;border:1px solid transparent;width:fit-content;
+}
+.badge.ok{background:var(--good-bg);color:var(--good-ink);border-color:var(--good-bd)}
+.badge.ko{background:var(--bad-bg);color:var(--bad-ink);border-color:var(--bad-bd)}
+
+/* ---------- Tables ---------- */
+.scroll{overflow:auto;border-radius:18px}
+.tbl{width:100%;border-collapse:collapse;font-size:13px}
+.tbl th{
+  background:var(--panel2);color:var(--muted);
+  font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;
+  padding:12px 13px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;
+}
+.tbl th:first-child{text-align:left}
+.tbl td{padding:10px 13px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.tbl td.l{text-align:left}
+.tbl tbody tr:hover td{background:rgba(99,102,241,.07)}
+.tbl tbody tr:last-child td{border-bottom:0}
+.tbl tbody tr.total td,.tbl tbody tr.highlight td{background:rgba(99,102,241,.14)!important;font-weight:700}
+.cell-best{background:var(--good-bg)!important;color:var(--good-ink);font-weight:700}
+.cell-worst{background:var(--bad-bg)!important;color:var(--bad-ink);font-weight:700}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:8px}
+
+/* ---------- Grids & Charts ---------- */
+.split{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:18px;align-items:start}
+.grid2,.charts{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+.chart-card{padding:18px 18px 14px}
+.chart-card h3{margin:0 0 12px;font-size:14px;font-weight:700}
+.cv{position:relative;height:285px}
+.cv.tall{height:320px}
+
+.rank-card{overflow:hidden}
+.rank-card h3{
+  margin:0;padding:13px 16px;font-size:12px;font-weight:800;letter-spacing:.08em;
+  text-transform:uppercase;background:var(--g-brand);color:#fff;text-align:center;
+}
+.banner{
+  margin:14px;background:var(--g-brand);color:#fff;text-align:center;
+  border-radius:14px;padding:16px 12px;font-weight:800;font-size:12px;
+  box-shadow:0 10px 24px -8px rgba(99,102,241,.55);
+}
+.banner .big{font-size:19px;margin:4px 0}
+.banner small{display:block;font-weight:500;opacity:.9}
+
+.synth{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.synth li{
+  padding:13px 16px;border-radius:13px;background:var(--panel2);
+  border:1px solid var(--line);display:flex;align-items:flex-start;gap:12px;
+  transition:transform .2s ease, border-color .2s ease;
+}
+.synth li:hover{transform:translateX(4px);border-color:rgba(99,102,241,.42)}
+.s-idx{
+  width:24px;height:24px;border-radius:8px;background:var(--g-brand);color:#fff;
+  font-size:11px;font-weight:800;display:grid;place-items:center;flex-shrink:0;margin-top:1px;
+}
+.synth b{color:#818CF8}
+[data-theme="light"] .synth b{color:#4F46E5}
+
+/* ---------- Slide-over Settings Drawer ---------- */
+.drawer-backdrop{
+  position:fixed;inset:0;background:rgba(2,6,23,.55);backdrop-filter:blur(4px);
+  z-index:80;opacity:0;pointer-events:none;transition:opacity .25s ease;
+}
+.drawer-backdrop.open{opacity:1;pointer-events:auto}
+.drawer{
+  position:fixed;top:0;right:0;bottom:0;width:340px;max-width:92vw;z-index:90;
+  background:var(--panel-solid);border-left:1px solid var(--line);
+  padding:22px;display:flex;flex-direction:column;gap:18px;
+  transform:translateX(100%);transition:transform .3s cubic-bezier(.22,1,.36,1);
+  box-shadow:-16px 0 40px rgba(0,0,0,.45);
+}
+.drawer.open{transform:translateX(0)}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:14px}
+.drawer-head h3{margin:0;font-size:16px;font-weight:800}
+.ctrl-group{display:flex;flex-direction:column;gap:6px}
+.ctrl-top{display:flex;justify-content:space-between;font-size:12.5px;font-weight:600}
+.ctrl-val{color:#818CF8;font-weight:800}
+input[type="range"]{
+  width:100%;accent-color:#6366F1;cursor:pointer;height:6px;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width:1120px){
+  .bento{grid-template-columns:1fr 1fr}
+  .kpi-hero{grid-column:span 2;grid-row:span 1}
+  .split,.grid2,.charts{grid-template-columns:1fr}
+}
+@media (max-width:860px){
+  .sidebar{transform:translateX(-100%)}
+  .sidebar.open{transform:translateX(0)}
+  .workspace{margin-left:0}
+  .menu-btn{display:inline-flex}
+  .topbar{padding:12px 16px}
+  main{padding:18px 16px 50px}
+}
+@media (max-width:560px){
+  .bento{grid-template-columns:1fr}
+  .kpi-hero{grid-column:span 1}
+}
+
+/* ---------- Print ---------- */
+@media print{
+  @page{size:A4 landscape;margin:8mm}
+  .sidebar,.topbar,.drawer,.drawer-backdrop{display:none!important}
+  .workspace{margin-left:0!important}
+  body{background:#fff!important;color:#000!important}
+  .section{opacity:1!important;transform:none!important;break-inside:avoid}
+  .card{box-shadow:none!important;border:1px solid #cbd5e1!important;background:#fff!important}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+
+<div class="app">
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-orb">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/>
+        </svg>
+      </div>
+      <div>
+        <h1>ProdPulse</h1>
+        <span>Analytics · 61 batches</span>
+      </div>
+    </div>
+
+    <div class="nav-label">Navigation</div>
+    <nav class="side-nav" id="sideNav">
+      <a href="#sec1" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>Indicateurs clés</a>
+      <a href="#sec2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Équipes</a>
+      <a href="#sec3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"/><path d="M13.4 10.6 19 5"/><path d="M21 12a9 9 0 1 1-9-9"/></svg>Cadence</a>
+      <a href="#sec4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>Matières premières</a>
+      <a href="#sec5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Qualité</a>
+      <a href="#sec6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09c-.66 0-1.25.4-1.51 1z"/></svg>Process</a>
+      <a href="#sec7"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>Synthèse</a>
+    </nav>
+
+    <div class="side-foot">
+      <div><span class="live-dot"></span><strong>Données synchronisées</strong></div>
+      <div style="margin-top:4px">Source : <code>stage (9).xlsx</code></div>
+    </div>
+  </aside>
+
+  <!-- Main Workspace -->
+  <div class="workspace">
+    <header class="topbar">
+      <div class="top-left">
+        <button class="btn menu-btn" id="btnMenu" type="button" aria-label="Menu">☰</button>
+        <div>
+          <p class="page-title">Tableau de bord de production</p>
+          <p class="page-sub" id="kpiSub">Vue globale · 3 équipes · 61 batches</p>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <div class="segmented" role="group" aria-label="Filtre équipe">
+          <button class="seg-btn active" data-team="all" type="button">Toutes</button>
+          <button class="seg-btn" data-team="1" type="button">Éq. 1</button>
+          <button class="seg-btn" data-team="2" type="button">Éq. 2</button>
+          <button class="seg-btn" data-team="3" type="button">Éq. 3</button>
+        </div>
+        <button class="btn" id="btnDrawer" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
+          Seuils
+        </button>
+        <button class="btn" id="btnTheme" type="button" title="Thème clair / sombre">☀︎ / ☾</button>
+        <button class="btn btn-accent" id="btnPrint" type="button">Exporter PDF</button>
+      </div>
+    </header>
+
+    <main>
+      <!-- 1. Bento KPIs (6 indicateurs uniquement) -->
+      <section class="section visible" id="sec1">
+        <div class="bento" id="kpis"></div>
+      </section>
+
+      <!-- 2. Comparaison équipes -->
+      <section class="section" id="sec2">
+        <div class="sec-head">
+          <h2>Comparaison des équipes</h2>
+          <p>Classement multi-critères sur 7 indicateurs clés</p>
+        </div>
+        <div class="split">
+          <div class="card scroll">
+            <table class="tbl" id="cmpTbl">
+              <thead><tr><th>Indicateur</th><th>Sens</th><th>Équipe 1</th><th>Équipe 2</th><th>Équipe 3</th><th>Global</th><th>Leader</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <aside class="card rank-card">
+            <h3>Podium équipes</h3>
+            <table class="tbl" id="rankTbl">
+              <thead><tr><th>Équipe</th><th>Gagnés / 7</th><th>Rang</th></tr></thead>
+              <tbody></tbody>
+            </table>
+            <div class="banner" id="bestTeam"></div>
+          </aside>
+        </div>
+        <div class="charts">
+          <figure class="card chart-card"><h3>Performance &amp; TRS par équipe</h3><div class="cv"><canvas id="chPerf"></canvas></div></figure>
+          <figure class="card chart-card"><h3>Losses time moyen par batch (min)</h3><div class="cv"><canvas id="chLt"></canvas></div></figure>
+        </div>
+      </section>
+
+      <!-- 3. Cadence -->
+      <section class="section" id="sec3">
+        <div class="sec-head">
+          <h2>Cadence de production</h2>
+          <p>Cadence brute, nette (pertes incluses) et temps de cycle</p>
+        </div>
+        <div class="card scroll">
+          <table class="tbl" id="cadTbl">
+            <thead><tr><th>Équipe</th><th>Batches</th><th>Quantité</th><th>Durée (min)</th><th>Losses (min)</th><th>Cadence (u/h)</th><th>Cadence nette</th><th>Cycle (s/u)</th><th>Écart vs global</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div class="charts">
+          <figure class="card chart-card"><h3>Cadence brute vs nette (u/h)</h3><div class="cv"><canvas id="chCad"></canvas></div></figure>
+          <figure class="card chart-card"><h3>Cadence par process (u/h)</h3><div class="cv"><canvas id="chCadProc"></canvas></div></figure>
+        </div>
+      </section>
+
+      <!-- 4. Matières premières -->
+      <section class="section" id="sec4">
+        <div class="sec-head">
+          <h2>Consommation de matières premières</h2>
+          <p>Huile, GV et ingrédient — volumes et répartition par équipe</p>
+        </div>
+        <div class="grid2">
+          <div class="card scroll">
+            <table class="tbl" id="matTbl">
+              <thead><tr><th>Matière</th><th>Total</th><th>Moy. / batch</th><th>Conso / unité</th><th>Part</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <div class="card scroll">
+            <table class="tbl" id="matTeamTbl">
+              <thead><tr><th>Équipe</th><th>Huile</th><th>GV</th><th>Ingrédient</th><th>Part totale</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+        <figure class="card chart-card" style="margin-top:18px">
+          <h3>Consommation d'huile et de GV sur les 61 batches</h3>
+          <div class="cv tall"><canvas id="chMat"></canvas></div>
+        </figure>
+      </section>
+
+      <!-- 5. Qualité -->
+      <section class="section" id="sec5">
+        <div class="sec-head">
+          <h2>Qualité : rebut &amp; rework</h2>
+          <p>Suivi des non-conformités par rapport aux seuils actifs</p>
+        </div>
+        <div class="card scroll">
+          <table class="tbl" id="qualTbl">
+            <thead><tr>
+              <th>Équipe</th><th>Rebut (u)</th><th>Taux rebut</th><th>Part</th><th>Batches &gt; seuil</th>
+              <th>Rework (u)</th><th>Taux rework</th><th>Part</th><th>Batches &gt; seuil</th>
+              <th>Qualité</th><th>Statut rebut</th><th>Statut rework</th>
+            </tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <figure class="card chart-card" style="margin-top:18px">
+          <h3>Taux de rebut et de rework par équipe</h3>
+          <div class="cv"><canvas id="chQual"></canvas></div>
+        </figure>
+      </section>
+
+      <!-- 6. Process -->
+      <section class="section" id="sec6">
+        <div class="sec-head">
+          <h2>Analyse par process</h2>
+          <p>Carte thermique de performance (vert = optimal, rouge = à surveiller)</p>
+        </div>
+        <div class="card scroll">
+          <table class="tbl" id="procTbl">
+            <thead><tr><th>Process</th><th>Batches</th><th>Performance</th><th>TRS</th><th>Losses / batch</th><th>Rebut</th><th>Rework</th><th>Qualité</th><th>Conso / unité</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div class="grid2">
+          <div class="card scroll">
+            <table class="tbl" id="matrixTbl">
+              <thead><tr><th>Process</th><th>Équipe 1</th><th>Équipe 2</th><th>Équipe 3</th><th>Total</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <figure class="card chart-card" style="margin:0"><h3>Performance &amp; TRS par process</h3><div class="cv"><canvas id="chProc"></canvas></div></figure>
+        </div>
+      </section>
+
+      <!-- 7. Synthèse -->
+      <section class="section" id="sec7">
+        <div class="sec-head">
+          <h2>Synthèse exécutive</h2>
+          <p>Points clés recalculés automatiquement</p>
+        </div>
+        <div class="card" style="padding:18px"><ol class="synth" id="synth"></ol></div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<!-- Slide-over Thresholds Drawer -->
+<div class="drawer-backdrop" id="backdrop"></div>
+<aside class="drawer" id="drawer" aria-label="Configuration des seuils">
+  <div class="drawer-head">
+    <h3>Seuils &amp; Objectifs</h3>
+    <button class="btn" id="btnCloseDrawer" type="button">✕</button>
+  </div>
+  <div class="ctrl-group">
+    <div class="ctrl-top"><span>TRS minimum</span><span class="ctrl-val" id="vTrs">72 %</span></div>
+    <input id="sTrs" type="range" min="40" max="95" step="1" value="72">
+  </div>
+  <div class="ctrl-group">
+    <div class="ctrl-top"><span>Performance minimum</span><span class="ctrl-val" id="vPerf">80 %</span></div>
+    <input id="sPerf" type="range" min="50" max="98" step="1" value="80">
+  </div>
+  <div class="ctrl-group">
+    <div class="ctrl-top"><span>Losses time max / batch</span><span class="ctrl-val" id="vLt">6,0 min</span></div>
+    <input id="sLt" type="range" min="1" max="15" step="0.5" value="6">
+  </div>
+  <div class="ctrl-group">
+    <div class="ctrl-top"><span>Taux de rebut max</span><span class="ctrl-val" id="vReb">3,0 %</span></div>
+    <input id="sReb" type="range" min="0.5" max="10" step="0.5" value="3">
+  </div>
+  <div class="ctrl-group">
+    <div class="ctrl-top"><span>Taux de rework max</span><span class="ctrl-val" id="vRew">6,0 %</span></div>
+    <input id="sRew" type="range" min="1" max="15" step="0.5" value="6">
+  </div>
+  <button class="btn" id="btnReset" type="button" style="margin-top:auto;justify-content:center">Réinitialiser les seuils</button>
+</aside>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script>
+"use strict";
+const DATA = [{"n":1,"equipe":1,"process":"g2/bn1","qte":80,"debut":"06:43","fin":"06:55","gv":351,"huile":234,"ingredient":0.49,"rework":5,"rebut":2,"losses":10},{"n":2,"equipe":1,"process":"g2/bn1","qte":80,"debut":"06:55","fin":"07:23","gv":400,"huile":260,"ingredient":0.55,"rework":6,"rebut":3,"losses":9},{"n":3,"equipe":1,"process":"g2/bn1","qte":80,"debut":"07:23","fin":"07:50","gv":385,"huile":250,"ingredient":0.52,"rework":5,"rebut":4,"losses":3},{"n":4,"equipe":1,"process":"g2/bn1","qte":80,"debut":"07:50","fin":"08:03","gv":360,"huile":240,"ingredient":0.48,"rework":4,"rebut":2,"losses":17},{"n":5,"equipe":1,"process":"g2/bn1","qte":80,"debut":"08:03","fin":"08:38","gv":420,"huile":270,"ingredient":0.6,"rework":7,"rebut":5,"losses":2},{"n":6,"equipe":1,"process":"g2/bn1","qte":80,"debut":"08:38","fin":"08:39","gv":300,"huile":200,"ingredient":0.45,"rework":2,"rebut":1,"losses":5},{"n":7,"equipe":1,"process":"g2/bn1","qte":80,"debut":"08:39","fin":"09:09","gv":395,"huile":255,"ingredient":0.53,"rework":6,"rebut":3,"losses":6},{"n":8,"equipe":1,"process":"g2/bn1","qte":80,"debut":"09:09","fin":"09:36","gv":390,"huile":250,"ingredient":0.51,"rework":5,"rebut":2,"losses":7},{"n":9,"equipe":1,"process":"g2/bn1","qte":80,"debut":"09:36","fin":"09:59","gv":370,"huile":245,"ingredient":0.5,"rework":4,"rebut":2,"losses":3},{"n":10,"equipe":1,"process":"g2/bn1","qte":80,"debut":"09:59","fin":"10:21","gv":365,"huile":240,"ingredient":0.49,"rework":4,"rebut":1,"losses":6},{"n":11,"equipe":1,"process":"g2/bn1","qte":80,"debut":"10:21","fin":"10:29","gv":320,"huile":210,"ingredient":0.47,"rework":3,"rebut":1,"losses":7},{"n":12,"equipe":1,"process":"g2/bn1","qte":80,"debut":"10:29","fin":"10:53","gv":375,"huile":245,"ingredient":0.52,"rework":5,"rebut":2,"losses":3},{"n":13,"equipe":1,"process":"g2/bn1","qte":80,"debut":"10:53","fin":"11:31","gv":430,"huile":280,"ingredient":0.62,"rework":8,"rebut":5,"losses":7},{"n":14,"equipe":1,"process":"g2/bn1","qte":80,"debut":"11:31","fin":"12:21","gv":450,"huile":300,"ingredient":0.65,"rework":10,"rebut":6,"losses":7},{"n":15,"equipe":1,"process":"g2/bn1","qte":80,"debut":"12:21","fin":"12:23","gv":310,"huile":205,"ingredient":0.46,"rework":2,"rebut":1,"losses":5},{"n":16,"equipe":1,"process":"g2/bn3","qte":80,"debut":"12:23","fin":"12:54","gv":400,"huile":260,"ingredient":0.55,"rework":6,"rebut":3,"losses":6},{"n":17,"equipe":1,"process":"g2/bn3","qte":80,"debut":"12:54","fin":"13:07","gv":350,"huile":230,"ingredient":0.48,"rework":3,"rebut":1,"losses":6},{"n":18,"equipe":1,"process":"g2/bn3","qte":80,"debut":"13:07","fin":"13:56","gv":440,"huile":290,"ingredient":0.63,"rework":9,"rebut":5,"losses":3},{"n":19,"equipe":2,"process":"g2/bn3","qte":80,"debut":"13:56","fin":"14:04","gv":320,"huile":210,"ingredient":0.47,"rework":3,"rebut":1,"losses":7},{"n":20,"equipe":2,"process":"g2/bn3","qte":80,"debut":"14:04","fin":"14:25","gv":380,"huile":205,"ingredient":0.52,"rework":5,"rebut":2,"losses":7},{"n":21,"equipe":2,"process":"g2/bn3","qte":80,"debut":"14:25","fin":"14:51","gv":390,"huile":255,"ingredient":0.54,"rework":6,"rebut":3,"losses":5},{"n":22,"equipe":2,"process":"g2/bn3","qte":80,"debut":"14:51","fin":"15:19","gv":395,"huile":260,"ingredient":0.55,"rework":6,"rebut":3,"losses":5},{"n":23,"equipe":2,"process":"g2/bn3","qte":80,"debut":"15:19","fin":"15:29","gv":330,"huile":215,"ingredient":0.48,"rework":3,"rebut":1,"losses":5},{"n":24,"equipe":2,"process":"g2/bn3","qte":80,"debut":"15:29","fin":"15:55","gv":385,"huile":250,"ingredient":0.53,"rework":5,"rebut":2,"losses":4},{"n":25,"equipe":2,"process":"g2/bn3","qte":80,"debut":"15:55","fin":"16:24","gv":400,"huile":265,"ingredient":0.56,"rework":6,"rebut":3,"losses":7},{"n":26,"equipe":2,"process":"g2/bn3","qte":80,"debut":"16:24","fin":"16:34","gv":310,"huile":205,"ingredient":0.46,"rework":2,"rebut":1,"losses":3},{"n":27,"equipe":2,"process":"g1/bn2","qte":80,"debut":"16:34","fin":"17:02","gv":390,"huile":255,"ingredient":0.54,"rework":5,"rebut":2,"losses":4},{"n":28,"equipe":2,"process":"g1/bn2","qte":80,"debut":"17:02","fin":"17:31","gv":395,"huile":260,"ingredient":0.55,"rework":6,"rebut":3,"losses":12},{"n":29,"equipe":2,"process":"g1/bn2","qte":80,"debut":"17:31","fin":"17:52","gv":360,"huile":240,"ingredient":0.5,"rework":4,"rebut":2,"losses":1},{"n":30,"equipe":2,"process":"g1/bn2","qte":80,"debut":"17:52","fin":"18:16","gv":370,"huile":245,"ingredient":0.51,"rework":4,"rebut":2,"losses":5},{"n":31,"equipe":2,"process":"g1/bn2","qte":80,"debut":"18:16","fin":"18:40","gv":375,"huile":248,"ingredient":0.52,"rework":5,"rebut":2,"losses":6},{"n":32,"equipe":2,"process":"g1/bn2","qte":80,"debut":"18:40","fin":"18:51","gv":330,"huile":215,"ingredient":0.48,"rework":3,"rebut":1,"losses":6},{"n":33,"equipe":2,"process":"g1/bn2","qte":80,"debut":"18:51","fin":"19:20","gv":400,"huile":265,"ingredient":0.56,"rework":6,"rebut":3,"losses":5},{"n":34,"equipe":2,"process":"g1/bn2","qte":80,"debut":"19:20","fin":"19:49","gv":395,"huile":260,"ingredient":0.55,"rework":6,"rebut":3,"losses":4},{"n":35,"equipe":2,"process":"g1/bn2","qte":80,"debut":"19:49","fin":"20:12","gv":365,"huile":240,"ingredient":0.5,"rework":4,"rebut":2,"losses":6},{"n":36,"equipe":2,"process":"g1/bn2","qte":80,"debut":"20:12","fin":"20:35","gv":370,"huile":245,"ingredient":0.51,"rework":4,"rebut":2,"losses":2},{"n":37,"equipe":2,"process":"g2/bn4","qte":80,"debut":"20:35","fin":"20:58","gv":375,"huile":248,"ingredient":0.52,"rework":5,"rebut":2,"losses":6},{"n":38,"equipe":2,"process":"g2/bn4","qte":80,"debut":"20:58","fin":"21:26","gv":395,"huile":260,"ingredient":0.49,"rework":6,"rebut":3,"losses":6},{"n":39,"equipe":2,"process":"g2/bn4","qte":80,"debut":"21:26","fin":"21:43","gv":305,"huile":230,"ingredient":0.48,"rework":4,"rebut":1,"losses":6},{"n":40,"equipe":2,"process":"g2/bn4","qte":80,"debut":"21:43","fin":"21:56","gv":330,"huile":215,"ingredient":0.49,"rework":3,"rebut":1,"losses":5},{"n":41,"equipe":2,"process":"g2/bn4","qte":80,"debut":"21:56","fin":"22:12","gv":340,"huile":220,"ingredient":0.55,"rework":3,"rebut":1,"losses":12},{"n":42,"equipe":3,"process":"g2/bn4","qte":80,"debut":"22:12","fin":"22:49","gv":420,"huile":300,"ingredient":0.6,"rework":7,"rebut":4,"losses":7},{"n":43,"equipe":3,"process":"g2/bn4","qte":80,"debut":"22:49","fin":"22:53","gv":300,"huile":275,"ingredient":0.45,"rework":2,"rebut":1,"losses":3},{"n":44,"equipe":3,"process":"g2/bn4","qte":80,"debut":"22:53","fin":"23:16","gv":370,"huile":205,"ingredient":0.51,"rework":4,"rebut":2,"losses":6},{"n":45,"equipe":3,"process":"g2/bn4","qte":80,"debut":"23:16","fin":"23:41","gv":380,"huile":200,"ingredient":0.52,"rework":5,"rebut":2,"losses":4},{"n":46,"equipe":3,"process":"g1/bn2","qte":80,"debut":"23:41","fin":"00:09","gv":450,"huile":260,"ingredient":0.7,"rework":12,"rebut":8,"losses":20},{"n":47,"equipe":3,"process":"g1/bn2","qte":80,"debut":"00:09","fin":"00:36","gv":395,"huile":230,"ingredient":0.55,"rework":6,"rebut":3,"losses":5},{"n":48,"equipe":3,"process":"g1/bn2","qte":80,"debut":"00:36","fin":"00:52","gv":350,"huile":300,"ingredient":0.48,"rework":3,"rebut":1,"losses":12},{"n":49,"equipe":3,"process":"g1/bn2","qte":80,"debut":"00:52","fin":"01:00","gv":310,"huile":205,"ingredient":0.46,"rework":2,"rebut":1,"losses":5},{"n":50,"equipe":3,"process":"g1/bn2","qte":80,"debut":"01:00","fin":"01:25","gv":380,"huile":250,"ingredient":0.52,"rework":5,"rebut":2,"losses":4},{"n":51,"equipe":3,"process":"g1/bn2","qte":80,"debut":"01:25","fin":"01:51","gv":385,"huile":255,"ingredient":0.53,"rework":5,"rebut":2,"losses":3},{"n":52,"equipe":3,"process":"g1/bn2","qte":80,"debut":"01:51","fin":"02:18","gv":390,"huile":260,"ingredient":0.54,"rework":6,"rebut":3,"losses":2},{"n":53,"equipe":3,"process":"g1/bn2","qte":80,"debut":"02:18","fin":"02:41","gv":370,"huile":245,"ingredient":0.51,"rework":4,"rebut":2,"losses":1},{"n":54,"equipe":3,"process":"g1/bn2","qte":80,"debut":"02:41","fin":"03:17","gv":420,"huile":280,"ingredient":0.6,"rework":8,"rebut":4,"losses":4},{"n":55,"equipe":3,"process":"g1/bn2","qte":80,"debut":"03:17","fin":"03:45","gv":395,"huile":260,"ingredient":0.55,"rework":6,"rebut":3,"losses":5},{"n":56,"equipe":3,"process":"g2/bn3","qte":80,"debut":"03:45","fin":"03:55","gv":330,"huile":215,"ingredient":0.48,"rework":3,"rebut":1,"losses":7},{"n":57,"equipe":3,"process":"g2/bn3","qte":80,"debut":"03:55","fin":"04:21","gv":385,"huile":250,"ingredient":0.49,"rework":5,"rebut":2,"losses":8},{"n":58,"equipe":3,"process":"g2/bn3","qte":80,"debut":"04:21","fin":"04:38","gv":350,"huile":230,"ingredient":0.53,"rework":4,"rebut":1,"losses":2},{"n":59,"equipe":3,"process":"g2/bn3","qte":80,"debut":"04:38","fin":"05:00","gv":365,"huile":240,"ingredient":0.5,"rework":4,"rebut":2,"losses":14},{"n":60,"equipe":3,"process":"g2/bn3","qte":80,"debut":"05:00","fin":"05:36","gv":420,"huile":280,"ingredient":0.49,"rework":8,"rebut":4,"losses":4},{"n":61,"equipe":3,"process":"g2/bn3","qte":80,"debut":"05:36","fin":"05:56","gv":320,"huile":245,"ingredient":0.55,"rework":4,"rebut":2,"losses":3}];
+
+const $ = s => document.querySelector(s);
+const TEAMS = [1, 2, 3];
+const TEAM_COLOR = {1: "#38BDF8", 2: "#FB923C", 3: "#34D399"};
+const GLOBAL_COLOR = "#818CF8";
+const DEFAULTS = {trs: 0.72, perf: 0.80, reb: 0.03, rew: 0.06, lt: 6};
+const S = {...DEFAULTS};
+let FILTER = "all";
+
+const fmt = (v, d = 0) => (typeof v === "number" && isFinite(v))
+  ? new Intl.NumberFormat("fr-FR", {minimumFractionDigits: d, maximumFractionDigits: d}).format(v) : "—";
+const pct = (v, d = 1) => fmt(v * 100, d) + " %";
+const sum = (a, f) => a.reduce((s, x) => s + f(x), 0);
+const avg = (a, f) => a.length ? sum(a, f) / a.length : 0;
+const teamLabel = t => "Équipe " + t;
+const toMin = hm => { const p = hm.split(":"); return parseInt(p[0], 10) * 60 + parseInt(p[1], 10); };
+
+const ROWS = DATA.map(d => {
+  const duree = ((toMin(d.fin) - toMin(d.debut)) % 1440 + 1440) % 1440;
+  const conso = d.gv + d.huile + d.ingredient;
+  const perf = (duree + d.losses) ? duree / (duree + d.losses) : 0;
+  const tq = d.qte ? (d.qte - d.rework - d.rebut) / d.qte : 0;
+  return {...d, duree, conso, perf, tq, trs: perf * tq, treb: d.qte ? d.rebut / d.qte : 0, trew: d.qte ? d.rework / d.qte : 0};
+});
+
+function stats(rows) {
+  const qte = sum(rows, r => r.qte), duree = sum(rows, r => r.duree);
+  const lt = sum(rows, r => r.losses), rw = sum(rows, r => r.rework), rb = sum(rows, r => r.rebut);
+  const conso = sum(rows, r => r.conso), n = rows.length;
+  const perf = avg(rows, r => r.perf);
+  const tq = qte ? (qte - rw - rb) / qte : 0;
+  return {
+    n, qte, duree, lt, rw, rb, conso, perf, tq, trs: perf * tq,
+    cad: duree ? qte / duree * 60 : 0,
+    cadn: (duree + lt) ? qte / (duree + lt) * 60 : 0,
+    cyc: qte ? duree * 60 / qte : 0,
+    treb: qte ? rb / qte : 0,
+    trew: qte ? rw / qte : 0,
+    ltb: n ? lt / n : 0,
+    cpu: qte ? conso / qte : 0
+  };
+}
+const ALL = stats(ROWS);
+const rowsFor = eq => eq === "all" ? ROWS : ROWS.filter(r => String(r.equipe) === eq);
+
+/* ---------- Charts with Canvas Gradients ---------- */
+const CH = {};
+function theme() {
+  const cs = getComputedStyle(document.documentElement);
+  return {ink: cs.getPropertyValue("--ink").trim(), muted: cs.getPropertyValue("--muted").trim(), grid: cs.getPropertyValue("--grid").trim()};
+}
+function vGrad(ctx, c1, c2) {
+  const g = ctx.createLinearGradient(0, 0, 0, 280);
+  g.addColorStop(0, c1); g.addColorStop(1, c2);
+  return g;
+}
+function makeChart(id, builder) {
+  const el = document.getElementById(id);
+  if (!el || typeof Chart === "undefined") return;
+  if (CH[id]) CH[id].destroy();
+  const cfg = builder(el.getContext("2d"), theme());
+  cfg.options = cfg.options || {};
+  cfg.options.responsive = true;
+  cfg.options.maintainAspectRatio = false;
+  cfg.options.animation = {duration: 700, easing: "easeOutQuart"};
+  CH[id] = new Chart(el, cfg);
+}
+const axes = (t, o = {}) => ({
+  x: {grid: {color: t.grid}, ticks: {color: t.muted, maxRotation: 0}},
+  y: {beginAtZero: true, max: o.yMax, grid: {color: t.grid}, ticks: {color: t.muted, callback: o.yFmt || (v => fmt(v))}, title: o.yTitle ? {display: true, text: o.yTitle, color: t.muted} : undefined}
+});
+const legend = t => ({display: true, position: "bottom", labels: {color: t.ink, usePointStyle: true, boxWidth: 9, padding: 16}});
+
+/* ---------- 1. Bento KPIs (6 indicateurs uniquement) ---------- */
+const ICONS = {
+  perf: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>',
+  cad: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"/><path d="M13.4 10.6 19 5"/><path d="M21 12a9 9 0 1 1-9-9"/></svg>',
+  lt: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>',
+  reb: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>',
+  rew: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>'
+};
+
+function animateKpis(trsRatio) {
+  document.querySelectorAll(".k-v[data-target]").forEach(el => {
+    const target = parseFloat(el.dataset.target), dec = parseInt(el.dataset.dec, 10) || 0, suffix = el.dataset.suffix || "";
+    const start = performance.now(), dur = 650;
+    const step = now => {
+      const p = Math.min(1, (now - start) / dur), ease = 1 - Math.pow(1 - p, 3);
+      el.textContent = fmt(target * ease, dec) + suffix;
+      if (p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  });
+  requestAnimationFrame(() => {
+    document.querySelectorAll(".k-bar > i[data-w]").forEach(b => { b.style.width = b.dataset.w + "%"; });
+    const ring = $("#trsRing");
+    if (ring) ring.style.strokeDashoffset = (440 * (1 - Math.min(1, trsRatio))).toFixed(1);
+  });
+}
+
+function renderKpis() {
+  const rs = rowsFor(FILTER), s = stats(rs);
+  $("#kpiSub").textContent = FILTER === "all"
+    ? `Vue globale · 3 équipes · ${s.n} batches`
+    : `Filtre actif : Équipe ${FILTER} · ${s.n} batches`;
+
+  const trsOk = s.trs >= S.trs;
+  const hero = `
+    <article class="card kpi kpi-hero" style="--accent-grad:var(--g-trs)">
+      <div class="kpi-head">
+        <p class="k-l">TRS (OEE Global)</p>
+        <span class="badge ${trsOk ? "ok" : "ko"}">${trsOk ? "✔" : "✖"} Cible ${fmt(S.trs * 100, 0)} %</span>
+      </div>
+      <div class="ring-wrap">
+        <svg viewBox="0 0 160 160">
+          <defs>
+            <linearGradient id="trsGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#A855F7"/><stop offset="100%" stop-color="#EC4899"/>
+            </linearGradient>
+          </defs>
+          <circle class="ring-bg" cx="80" cy="80" r="70"/>
+          <circle class="ring-fg" id="trsRing" cx="80" cy="80" r="70"/>
+        </svg>
+        <div class="ring-center">
+          <p class="k-v" data-target="${(s.trs * 100).toFixed(2)}" data-dec="1" data-suffix=" %">0</p>
+          <small>Rendement</small>
+        </div>
+      </div>
+      <p class="k-sub" style="text-align:center;margin:0">
+        Performance <strong>${pct(s.perf)}</strong> × Qualité <strong>${pct(s.tq)}</strong>
+      </p>
+    </article>`;
+
+  const others = [
+    {label: "Performance", val: s.perf * 100, dec: 1, suffix: " %", sub: "Temps utile / Temps engagé", ok: s.perf >= S.perf, badge: (s.perf >= S.perf ? "≥ " : "< ") + fmt(S.perf * 100, 0) + " %", bar: s.perf * 100, grad: "var(--g-perf)", icon: ICONS.perf},
+    {label: "Cadence", val: s.cad, dec: 1, suffix: " u/h", sub: `Nette ${fmt(s.cadn, 1)} u/h · Cycle ${fmt(s.cyc, 1)} s`, ok: s.cad >= ALL.cad - 1e-6, badge: (s.cad >= ALL.cad - 1e-6 ? "≥ " : "< ") + fmt(ALL.cad, 1) + " u/h", bar: Math.min(100, s.cad / 2.6), grad: "var(--g-cad)", icon: ICONS.cad},
+    {label: "Losses Time", val: s.ltb, dec: 1, suffix: " min", sub: `Moy. / batch · Total ${fmt(s.lt)} min`, ok: s.ltb <= S.lt, badge: (s.ltb <= S.lt ? "≤ " : "> ") + fmt(S.lt, 1) + " min", bar: Math.min(100, s.ltb / 12 * 100), grad: "var(--g-lt)", icon: ICONS.lt},
+    {label: "Rebut", val: s.treb * 100, dec: 2, suffix: " %", sub: `${fmt(s.rb)} u rebutées / ${fmt(s.qte)}`, ok: s.treb <= S.reb, badge: (s.treb <= S.reb ? "≤ " : "> ") + fmt(S.reb * 100, 1) + " %", bar: Math.min(100, s.treb / 0.08 * 100), grad: "var(--g-reb)", icon: ICONS.reb},
+    {label: "Rework", val: s.trew * 100, dec: 2, suffix: " %", sub: `${fmt(s.rw)} u retouchées / ${fmt(s.qte)}`, ok: s.trew <= S.rew, badge: (s.trew <= S.rew ? "≤ " : "> ") + fmt(S.rew * 100, 1) + " %", bar: Math.min(100, s.trew / 0.12 * 100), grad: "var(--g-rew)", icon: ICONS.rew}
+  ];
+
+  $("#kpis").innerHTML = hero + others.map(c => `
+    <article class="card kpi" style="--accent-grad:${c.grad}">
+      <div class="kpi-head">
+        <p class="k-l">${c.label}</p>
+        <div class="k-ico">${c.icon}</div>
+      </div>
+      <p class="k-v" data-target="${c.val}" data-dec="${c.dec}" data-suffix="${c.suffix}">0</p>
+      <p class="k-sub">${c.sub}</p>
+      <div>
+        <div class="k-bar"><i data-w="${c.bar.toFixed(1)}"></i></div>
+        <span class="badge ${c.ok ? "ok" : "ko"}">${c.ok ? "✔" : "✖"} ${c.badge}</span>
+      </div>
+    </article>`).join("");
+
+  animateKpis(s.trs);
+}
+
+/* ---------- 2. Comparaison ---------- */
+const METRICS = [
+  {label: "TRS (OEE)", sense: "max", ranked: true, get: r => stats(r).trs, fmt: v => pct(v)},
+  {label: "Performance", sense: "max", ranked: true, get: r => stats(r).perf, fmt: v => pct(v)},
+  {label: "Cadence (u/h)", sense: "max", ranked: true, get: r => stats(r).cad, fmt: v => fmt(v, 1)},
+  {label: "Losses / batch (min)", sense: "min", ranked: true, get: r => stats(r).ltb, fmt: v => fmt(v, 1)},
+  {label: "Taux de rebut", sense: "min", ranked: true, get: r => stats(r).treb, fmt: v => pct(v, 2)},
+  {label: "Taux de rework", sense: "min", ranked: true, get: r => stats(r).trew, fmt: v => pct(v, 2)},
+  {label: "Conso / unité", sense: "min", ranked: true, get: r => stats(r).cpu, fmt: v => fmt(v, 2)}
+];
+
+function renderCompare() {
+  const per = {1: rowsFor("1"), 2: rowsFor("2"), 3: rowsFor("3")};
+  const wins = {1: 0, 2: 0, 3: 0};
+  $("#cmpTbl tbody").innerHTML = METRICS.map(m => {
+    const v = {1: m.get(per[1]), 2: m.get(per[2]), 3: m.get(per[3])};
+    let best = 1;
+    TEAMS.forEach(t => { if (m.sense === "max" ? v[t] > v[best] : v[t] < v[best]) best = t; });
+    if (m.ranked) wins[best]++;
+    const max = Math.max(v[1], v[2], v[3]), min = Math.min(v[1], v[2], v[3]);
+    const cells = TEAMS.map(t => {
+      let cls = "";
+      if (max !== min) cls = (m.sense === "max" ? v[t] === max : v[t] === min) ? "cell-best" : ((m.sense === "max" ? v[t] === min : v[t] === max) ? "cell-worst" : "");
+      return `<td class="${cls}">${m.fmt(v[t])}</td>`;
+    }).join("");
+    return `<tr><td class="l"><strong>${m.label}</strong></td><td>${m.sense === "max" ? "▲" : "▼"}</td>${cells}<td>${m.fmt(m.get(ROWS))}</td><td>${teamLabel(best)}</td></tr>`;
+  }).join("");
+
+  const maxW = Math.max(...TEAMS.map(t => wins[t]));
+  const rankOf = t => 1 + TEAMS.filter(o => wins[o] > wins[t]).length;
+  $("#rankTbl tbody").innerHTML = TEAMS.map(t => `<tr class="${wins[t] === maxW ? "highlight" : ""}"><td class="l"><span class="dot" style="background:${TEAM_COLOR[t]}"></span>${teamLabel(t)}</td><td>${wins[t]}</td><td>#${rankOf(t)}</td></tr>`).join("");
+  $("#bestTeam").innerHTML = `LEADER GLOBAL<div class="big">${TEAMS.filter(t => wins[t] === maxW).map(teamLabel).join(" & ")}</div><small>${maxW} / 7 indicateurs gagnés</small>`;
+
+  const cats = ["Équipe 1", "Équipe 2", "Équipe 3", "Global"];
+  makeChart("chPerf", (ctx, t) => ({
+    type: "bar",
+    data: {labels: cats, datasets: [
+      {label: "Performance", data: [...TEAMS.map(e => stats(per[e]).perf), ALL.perf], backgroundColor: vGrad(ctx, "#38BDF8", "#6366F1"), borderRadius: 8, maxBarThickness: 34},
+      {label: "TRS", data: [...TEAMS.map(e => stats(per[e]).trs), ALL.trs], backgroundColor: vGrad(ctx, "#EC4899", "#8B5CF6"), borderRadius: 8, maxBarThickness: 34}
+    ]},
+    options: {plugins: {legend: legend(t), tooltip: {callbacks: {label: c => c.dataset.label + " : " + pct(c.parsed.y)}}}, scales: axes(t, {yMax: 1, yFmt: v => pct(v, 0)})}
+  }));
+  makeChart("chLt", (ctx, t) => ({
+    type: "bar",
+    data: {labels: cats, datasets: [{label: "Losses / batch", data: [...TEAMS.map(e => stats(per[e]).ltb), ALL.ltb], backgroundColor: [TEAM_COLOR[1], TEAM_COLOR[2], TEAM_COLOR[3], GLOBAL_COLOR], borderRadius: 8, maxBarThickness: 54}]},
+    options: {plugins: {legend: {display: false}, tooltip: {callbacks: {label: c => fmt(c.parsed.y, 1) + " min / batch"}}}, scales: axes(t, {yFmt: v => fmt(v, 1), yTitle: "min / batch"})}
+  }));
+}
+
+/* ---------- 3. Cadence ---------- */
+function renderCadence() {
+  const items = [...TEAMS.map(e => ({l: teamLabel(e), c: TEAM_COLOR[e], s: stats(rowsFor(String(e)))})), {l: "Global", c: GLOBAL_COLOR, s: ALL}];
+  $("#cadTbl tbody").innerHTML = items.map(i => {
+    const s = i.s, g = ALL.cad ? s.cad / ALL.cad - 1 : 0;
+    return `<tr class="${i.l === "Global" ? "total" : ""}"><td class="l"><strong>${i.l}</strong></td><td>${fmt(s.n)}</td><td>${fmt(s.qte)}</td><td>${fmt(s.duree)}</td><td>${fmt(s.lt)}</td><td><strong>${fmt(s.cad, 1)}</strong></td><td>${fmt(s.cadn, 1)}</td><td>${fmt(s.cyc, 1)}</td><td>${i.l === "Global" ? "—" : (g >= 0 ? "+" : "") + fmt(g * 100, 1) + " %"}</td></tr>`;
+  }).join("");
+
+  makeChart("chCad", (ctx, t) => ({
+    type: "bar",
+    data: {labels: items.map(i => i.l), datasets: [
+      {label: "Cadence brute", data: items.map(i => i.s.cad), backgroundColor: items.map(i => i.c), borderRadius: 8, maxBarThickness: 34},
+      {label: "Cadence nette", data: items.map(i => i.s.cadn), backgroundColor: items.map(i => i.c + "55"), borderRadius: 8, maxBarThickness: 34}
+    ]},
+    options: {plugins: {legend: legend(t), tooltip: {callbacks: {label: c => c.dataset.label + " : " + fmt(c.parsed.y, 1) + " u/h"}}}, scales: axes(t, {yTitle: "u / heure"})}
+  }));
+  const procs = [...new Set(ROWS.map(r => r.process))].sort();
+  makeChart("chCadProc", (ctx, t) => ({
+    type: "bar",
+    data: {labels: procs, datasets: [{label: "Cadence", data: procs.map(p => stats(ROWS.filter(r => r.process === p)).cad), backgroundColor: vGrad(ctx, "#10B981", "#0EA5E9"), borderRadius: 8, maxBarThickness: 54}]},
+    options: {plugins: {legend: {display: false}, tooltip: {callbacks: {label: c => fmt(c.parsed.y, 1) + " u/h"}}}, scales: axes(t, {yTitle: "u / heure"})}
+  }));
+}
+
+/* ---------- 4. Matières ---------- */
+function renderMatieres() {
+  const h = sum(ROWS, r => r.huile), gv = sum(ROWS, r => r.gv), ing = sum(ROWS, r => r.ingredient);
+  const tot = h + gv + ing, n = ROWS.length, q = ALL.qte, d2 = v => Math.abs(v) < 100 ? 2 : 1;
+  $("#matTbl tbody").innerHTML = [["Huile", h], ["GV", gv], ["Ingrédient", ing]].map(r =>
+    `<tr><td class="l"><strong>${r[0]}</strong></td><td>${fmt(r[1], d2(r[1]))}</td><td>${fmt(r[1] / n, d2(r[1] / n))}</td><td>${fmt(r[1] / q, 2)}</td><td>${pct(r[1] / tot)}</td></tr>`
+  ).join("") + `<tr class="total"><td class="l">Total</td><td>${fmt(tot, 2)}</td><td>${fmt(tot / n, 1)}</td><td>${fmt(tot / q, 2)}</td><td>100,0 %</td></tr>`;
+
+  $("#matTeamTbl tbody").innerHTML = TEAMS.map(e => {
+    const rs = rowsFor(String(e));
+    return `<tr><td class="l"><span class="dot" style="background:${TEAM_COLOR[e]}"></span>${teamLabel(e)}</td><td>${pct(sum(rs, r => r.huile) / h)}</td><td>${pct(sum(rs, r => r.gv) / gv)}</td><td>${pct(sum(rs, r => r.ingredient) / ing)}</td><td>${pct(sum(rs, r => r.conso) / tot)}</td></tr>`;
+  }).join("") + `<tr class="total"><td class="l">Total</td><td>100,0 %</td><td>100,0 %</td><td>100,0 %</td><td>100,0 %</td></tr>`;
+
+  makeChart("chMat", (ctx, t) => ({
+    type: "bar",
+    data: {labels: ROWS.map(r => r.n), datasets: [
+      {label: "Huile", data: ROWS.map(r => r.huile), backgroundColor: "#F97316", borderRadius: 2, maxBarThickness: 8},
+      {label: "GV", data: ROWS.map(r => r.gv), backgroundColor: "#38BDF8", borderRadius: 2, maxBarThickness: 8}
+    ]},
+    options: {interaction: {mode: "index", intersect: false}, plugins: {legend: legend(t)}, scales: axes(t, {yTitle: "Quantité"})}
+  }));
+}
+
+/* ---------- 5. Qualité ---------- */
+function renderQualite() {
+  const per = {1: rowsFor("1"), 2: rowsFor("2"), 3: rowsFor("3")};
+  let html = TEAMS.map(e => {
+    const rs = per[e], s = stats(rs), okR = s.treb <= S.reb, okW = s.trew <= S.rew;
+    return `<tr>
+      <td class="l"><span class="dot" style="background:${TEAM_COLOR[e]}"></span>${teamLabel(e)}</td>
+      <td>${fmt(s.rb)}</td><td>${pct(s.treb, 2)}</td><td>${pct(s.rb / ALL.rb)}</td><td>${fmt(rs.filter(r => r.treb > S.reb).length)}</td>
+      <td>${fmt(s.rw)}</td><td>${pct(s.trew, 2)}</td><td>${pct(s.rw / ALL.rw)}</td><td>${fmt(rs.filter(r => r.trew > S.rew).length)}</td>
+      <td><strong>${pct(s.tq, 2)}</strong></td>
+      <td class="${okR ? "cell-best" : "cell-worst"}">${okR ? "Conforme" : "Dépassé"}</td>
+      <td class="${okW ? "cell-best" : "cell-worst"}">${okW ? "Conforme" : "Dépassé"}</td>
+    </tr>`;
+  }).join("");
+  const okR = ALL.treb <= S.reb, okW = ALL.trew <= S.rew;
+  html += `<tr class="total"><td class="l">Global</td><td>${fmt(ALL.rb)}</td><td>${pct(ALL.treb, 2)}</td><td>100,0 %</td><td>${fmt(ROWS.filter(r => r.treb > S.reb).length)}</td><td>${fmt(ALL.rw)}</td><td>${pct(ALL.trew, 2)}</td><td>100,0 %</td><td>${fmt(ROWS.filter(r => r.trew > S.rew).length)}</td><td>${pct(ALL.tq, 2)}</td><td class="${okR ? "cell-best" : "cell-worst"}">${okR ? "Conforme" : "Dépassé"}</td><td class="${okW ? "cell-best" : "cell-worst"}">${okW ? "Conforme" : "Dépassé"}</td></tr>`;
+  $("#qualTbl tbody").innerHTML = html;
+
+  makeChart("chQual", (ctx, t) => ({
+    type: "bar",
+    data: {labels: TEAMS.map(teamLabel), datasets: [
+      {label: "Rebut", data: TEAMS.map(e => stats(per[e]).treb), backgroundColor: vGrad(ctx, "#FB7185", "#E11D48"), borderRadius: 8, maxBarThickness: 50},
+      {label: "Rework", data: TEAMS.map(e => stats(per[e]).trew), backgroundColor: vGrad(ctx, "#FDBA74", "#EA580C"), borderRadius: 8, maxBarThickness: 50}
+    ]},
+    options: {plugins: {legend: legend(t), tooltip: {callbacks: {label: c => c.dataset.label + " : " + pct(c.parsed.y, 2)}}}, scales: axes(t, {yFmt: v => pct(v, 0)})}
+  }));
+}
+
+/* ---------- 6. Process ---------- */
+const heat = (v, min, max, hi) => {
+  if (!isFinite(v) || max === min) return "transparent";
+  let s = (v - min) / (max - min); if (!hi) s = 1 - s;
+  return s >= 0.5 ? `rgba(16,185,129,${(0.12 + 0.30 * s).toFixed(2)})` : `rgba(244,63,94,${(0.12 + 0.28 * (1 - s)).toFixed(2)})`;
+};
+function renderProcess() {
+  const procs = [...new Set(ROWS.map(r => r.process))].sort();
+  const data = procs.map(p => ({p, ...stats(ROWS.filter(r => r.process === p))}));
+  const rng = f => ({min: Math.min(...data.map(f)), max: Math.max(...data.map(f))});
+  const RP = rng(r => r.perf), RT = rng(r => r.trs), RL = rng(r => r.ltb), RRB = rng(r => r.rb), RRW = rng(r => r.rw), RQ = rng(r => r.tq), RC = rng(r => r.cpu);
+
+  $("#procTbl tbody").innerHTML = data.map(r => `<tr>
+    <td class="l"><strong>${r.p}</strong></td><td>${fmt(r.n)}</td>
+    <td style="background:${heat(r.perf, RP.min, RP.max, true)}">${pct(r.perf)}</td>
+    <td style="background:${heat(r.trs, RT.min, RT.max, true)}"><strong>${pct(r.trs)}</strong></td>
+    <td style="background:${heat(r.ltb, RL.min, RL.max, false)}">${fmt(r.ltb, 1)}</td>
+    <td style="background:${heat(r.rb, RRB.min, RRB.max, false)}">${fmt(r.rb)}</td>
+    <td style="background:${heat(r.rw, RRW.min, RRW.max, false)}">${fmt(r.rw)}</td>
+    <td style="background:${heat(r.tq, RQ.min, RQ.max, true)}">${pct(r.tq)}</td>
+    <td style="background:${heat(r.cpu, RC.min, RC.max, false)}">${fmt(r.cpu, 2)}</td>
+  </tr>`).join("");
+
+  $("#matrixTbl tbody").innerHTML = procs.map(p => {
+    const cs = TEAMS.map(e => ROWS.filter(r => r.process === p && r.equipe === e).length);
+    return `<tr><td class="l"><strong>${p}</strong></td>${cs.map(c => `<td>${fmt(c)}</td>`).join("")}<td><strong>${fmt(cs.reduce((a, b) => a + b, 0))}</strong></td></tr>`;
+  }).join("") + `<tr class="total"><td class="l">Total</td>${TEAMS.map(e => `<td>${fmt(rowsFor(String(e)).length)}</td>`).join("")}<td>${fmt(ROWS.length)}</td></tr>`;
+
+  makeChart("chProc", (ctx, t) => ({
+    type: "bar",
+    data: {labels: procs, datasets: [
+      {label: "Performance", data: data.map(r => r.perf), backgroundColor: vGrad(ctx, "#38BDF8", "#6366F1"), borderRadius: 8, maxBarThickness: 34},
+      {label: "TRS", data: data.map(r => r.trs), backgroundColor: vGrad(ctx, "#EC4899", "#8B5CF6"), borderRadius: 8, maxBarThickness: 34}
+    ]},
+    options: {plugins: {legend: legend(t), tooltip: {callbacks: {label: c => c.dataset.label + " : " + pct(c.parsed.y)}}}, scales: axes(t, {yMax: 1, yFmt: v => pct(v, 0)})}
+  }));
+}
+
+/* ---------- 7. Synthèse ---------- */
+function renderSynthese() {
+  const cs = TEAMS.map(e => ({e, s: stats(rowsFor(String(e)))})).sort((a, b) => b.s.trs - a.s.trs);
+  const byP = [...new Set(ROWS.map(r => r.process))].sort().map(p => ({p, s: stats(ROWS.filter(r => r.process === p))})).sort((a, b) => b.s.trs - a.s.trs);
+  const lines = [
+    `Le <b>TRS global</b> atteint <b>${pct(ALL.trs)}</b> (${ALL.trs >= S.trs ? "conforme à" : "sous"} la cible de ${fmt(S.trs * 100, 0)} %). L'<b>${teamLabel(cs[0].e)}</b> mène avec <b>${pct(cs[0].s.trs)}</b>.`,
+    `La <b>cadence brute</b> est de <b>${fmt(ALL.cad, 1)} u/h</b> (cycle ${fmt(ALL.cyc, 1)} s/u) ; pertes incluses, la cadence nette s'établit à <b>${fmt(ALL.cadn, 1)} u/h</b>.`,
+    `Les <b>losses time</b> moyennent <b>${fmt(ALL.ltb, 1)} min/batch</b> (${fmt(ALL.lt)} min au total) : objectif de ${fmt(S.lt, 1)} min <b>${ALL.ltb <= S.lt ? "tenu" : "dépassé"}</b>.`,
+    `Qualité : <b>${pct(ALL.treb, 2)}</b> de rebut (${ALL.treb <= S.reb ? "conforme" : "au-dessus du seuil"}) et <b>${pct(ALL.trew, 2)}</b> de rework (${ALL.trew <= S.rew ? "conforme" : "au-dessus du seuil"}).`,
+    `Meilleur process : <b>${byP[0].p}</b> (TRS <b>${pct(byP[0].s.trs)}</b>) · Process en retrait : <b>${byP[byP.length - 1].p}</b> (TRS <b>${pct(byP[byP.length - 1].s.trs)}</b>).`
+  ];
+  $("#synth").innerHTML = lines.map((l, i) => `<li><span class="s-idx">${i + 1}</span><div>${l}</div></li>`).join("");
+}
+
+function renderAll() {
+  renderKpis(); renderCompare(); renderCadence(); renderMatieres(); renderQualite(); renderProcess(); renderSynthese();
+}
+
+/* ---------- Interactions ---------- */
+document.querySelectorAll(".seg-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".seg-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    FILTER = btn.dataset.team;
+    renderKpis();
+  });
+});
+
+const toggleDrawer = open => {
+  $("#drawer").classList.toggle("open", open);
+  $("#backdrop").classList.toggle("open", open);
+};
+$("#btnDrawer").addEventListener("click", () => toggleDrawer(true));
+$("#btnCloseDrawer").addEventListener("click", () => toggleDrawer(false));
+$("#backdrop").addEventListener("click", () => { toggleDrawer(false); $("#sidebar").classList.remove("open"); });
+$("#btnMenu").addEventListener("click", () => { $("#sidebar").classList.toggle("open"); $("#backdrop").classList.toggle("open"); });
+
+const SLIDERS = [
+  ["sTrs", "vTrs", "trs", 100, v => fmt(v, 0) + " %"],
+  ["sPerf", "vPerf", "perf", 100, v => fmt(v, 0) + " %"],
+  ["sLt", "vLt", "lt", 1, v => fmt(v, 1) + " min"],
+  ["sReb", "vReb", "reb", 100, v => fmt(v, 1) + " %"],
+  ["sRew", "vRew", "rew", 100, v => fmt(v, 1) + " %"]
+];
+SLIDERS.forEach(([id, vid, key, div, label]) => {
+  document.getElementById(id).addEventListener("input", e => {
+    const v = parseFloat(e.target.value);
+    S[key] = v / div;
+    document.getElementById(vid).textContent = label(v);
+    renderAll();
+  });
+});
+$("#btnReset").addEventListener("click", () => {
+  Object.assign(S, DEFAULTS);
+  SLIDERS.forEach(([id, vid, key, div, label]) => {
+    const v = S[key] * div;
+    document.getElementById(id).value = v;
+    document.getElementById(vid).textContent = label(v);
+  });
+  renderAll();
+});
+
+$("#btnTheme").addEventListener("click", () => {
+  const root = document.documentElement;
+  root.setAttribute("data-theme", root.getAttribute("data-theme") === "dark" ? "light" : "dark");
+  renderAll();
+});
+$("#btnPrint").addEventListener("click", () => window.print());
+
+/* Reveal + Sidebar Scrollspy */
+const navLinks = [...document.querySelectorAll("#sideNav a")];
+const io = new IntersectionObserver(entries => {
+  entries.forEach(en => {
+    if (en.isIntersecting) {
+      en.target.classList.add("visible");
+      navLinks.forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + en.target.id));
+    }
+  });
+}, {threshold: 0.18});
+document.querySelectorAll(".section").forEach(sec => io.observe(sec));
+
+renderAll();
+</script>
+</body>
+</html>
